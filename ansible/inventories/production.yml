@@ -1,0 +1,13 @@
+all:
+  children:
+    webservers:
+      hosts:
+        web1:
+          ansible_host: "{{ server_host | default('localhost') }}"
+          ansible_user: "{{ deploy_user | default('ubuntu') }}"
+          app_port: 5000
+  vars:
+    environment: production
+    app_name: flask-cicd-demo
+    app_directory: "/opt/app"
+    deploy_user: ubuntu
